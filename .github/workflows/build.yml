@@ -15,8 +15,11 @@ jobs:
       - name: Extrair projeto
         run: |
           unzip -o Download.zip
-          if [ ! -f package.json ]; then
-            dir=$(find . -maxdepth 3 -name package.json -not -path "./node_modules/*" | head -1 | xargs dirname)
+          rm -rf __MACOSX
+          if [ ! -f App.js ]; then
+            app=$(find . -name App.js -not -path "./node_modules/*" | head -1)
+            echo "App.js encontrado em: $app"
+            dir=$(dirname "$app")
             cp -r "$dir"/. .
           fi
           ls -la
